@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Birthday  💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            padding: 20px 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            animation: heartbeat 2s infinite;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 20px;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.05); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.05); }
+            70% { transform: scale(1); }
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            max-width: 100%;
+            margin: 0 auto;
+            padding-bottom: 50px;
+        }
+
+        .message-card {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .message-card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            transform: rotateY(180deg);
+            color: #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-front-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        .card-front-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .card-front-hint {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        .card-back-message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            text-align: center;
+            z-index: 2;
+            position: relative;
+            font-weight: 500;
+            color: #444;
+        }
+
+        .card-back-signature {
+            margin-top: 15px;
+            font-size: 1rem;
+            font-style: italic;
+            color: #666;
+        }
+
+        .card-back::before {
+            content: '💕';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Card color variations */
+        .card-1 .card-front { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-1 .card-back { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+
+        .card-2 .card-front { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .card-2 .card-back { background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%); }
+
+        .card-3 .card-front { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .card-3 .card-back { background: linear-gradient(135deg, #e0c3fc 0%, #9bb5ff 100%); }
+
+        .card-4 .card-front { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .card-4 .card-back { background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%); }
+
+        .card-5 .card-front { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .card-5 .card-back { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+
+        .card-6 .card-front { background: linear-gradient(135deg, #ff8a80 0%, #ea80fc 100%); }
+        .card-6 .card-back { background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%); }
+
+        .card-7 .card-front { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-7 .card-back { background: linear-gradient(135deg, #c471f5 0%, #fa71cd 100%); }
+
+        .card-8 .card-front { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .card-8 .card-back { background: linear-gradient(135deg, #96fbc4 0%, #f9f586 100%); }
+
+        /* Floating balloons */
+        .balloon {
+            position: fixed;
+            width: 40px;
+            height: 50px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            z-index: -1;
+            animation: float-up 8s infinite linear;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            width: 1px;
+            height: 30px;
+            background: #333;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .balloon-1 { background: #ff6b6b; left: 10%; animation-delay: 0s; }
+        .balloon-2 { background: #4ecdc4; left: 20%; animation-delay: 1s; }
+        .balloon-3 { background: #45b7d1; left: 30%; animation-delay: 2s; }
+        .balloon-4 { background: #96ceb4; left: 40%; animation-delay: 3s; }
+        .balloon-5 { background: #feca57; left: 50%; animation-delay: 4s; }
+        .balloon-6 { background: #ff9ff3; left: 60%; animation-delay: 5s; }
+        .balloon-7 { background: #54a0ff; left: 70%; animation-delay: 6s; }
+        .balloon-8 { background: #5f27cd; left: 80%; animation-delay: 7s; }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) translateX(0px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(20px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Heart particles */
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            color: rgba(255, 182, 193, 0.8);
+            animation: hearts 6s infinite linear;
+            z-index: -1;
+        }
+
+        @keyframes hearts {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Confetti effect */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confetti-fall 3s infinite linear;
+            z-index: -1;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-10px) rotateZ(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(calc(100vh + 10px)) rotateZ(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Instructions */
+        .instructions {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 30px;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* iPhone 14 Plus optimizations */
+        @media (max-width: 428px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .message-card {
+                height: 180px;
+            }
+            
+            .card-front-icon {
+                font-size: 2.5rem;
+            }
+            
+            .card-front-title {
+                font-size: 1.2rem;
+            }
+            
+            .card-back-message {
+                font-size: 1rem;
+            }
+        }
+
+        @media (orientation: landscape) and (max-height: 428px) {
+            .hero-section {
+                padding: 15px 0;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .message-card {
+                height: 150px;
+            }
+        }
+
+             /* iPhone 14 Plus optimizations */
+        @media (max-width: 428px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .message-card {
+                height: 280px;
+            }
+            
+            .card-front-icon {
+                font-size: 2.5rem;
+            }
+            
+            .card-front-title {
+                font-size: 1.2rem;
+            }
+            
+            .card-back-message {
+                font-size: 0.95rem;
+                line-height: 1.5;
+                overflow-y: auto;
+                max-height: 220px;
+            }
+            
+            .card-back {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Balloons -->
+    <div class="balloon balloon-1"></div>
+    <div class="balloon balloon-2"></div>
+    <div class="balloon balloon-3"></div>
+    <div class="balloon balloon-4"></div>
+    <div class="balloon balloon-5"></div>
+    <div class="balloon balloon-6"></div>
+    <div class="balloon balloon-7"></div>
+    <div class="balloon balloon-8"></div>
+
+    <div class="hero-section">
+        <h1 class="hero-title">🎉 Happy Birthday Abhirami! 💕</h1>
+        <p class="hero-subtitle">Abhirami ee thaze kaanunna cards il tap chey kure karaygal ezhuthiyittund😄😄</p>
+    </div>
+
+    <div class="cards-container">
+        <div class="message-card card-1" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-front-icon">🎂</div>
+                    <div class="card-front-title">Birthday Wishes</div>
+                    <div class="card-front-hint">Tap to open</div>
+                </div>
+                <div class="card-back">
+                    <div class="card-back-message">
+
+                        Happy Birthday Abhirami...!!! jeevithathil eni aagotekk santhoshavum, enjoyment um pinne snehavum niranjath ayirikkatte..!
+                        enn nink 26 vayass ayi..!! ee 26 mathe vayass start cheyyuna ee divasathil ittavum santhosham ulla divasam ayi marratte..!!
+                        Many Many happy return's of the day abhirami..!!
+                    </div>
+                    <div class="card-back-signature">With love💕</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-card card-2" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-front-icon">🌟</div>
+                    <div class="card-front-title">Special Day</div>
+                    <div class="card-front-hint">Tap to open</div>
+                </div>
+                <div class="card-back">
+                    <div class="card-back-message">
+                        Ith oru puthiya thudakkam anu..!! eni aagotekk puthiya memories um beautiful moments um athe pole nalla adventures um undavatte..!!
+                        Oro day um suriyan prakashikunna pole oro day um prakashikunna oru allu anu abhirami..!! Ellavarkkum sneham vare koduth avarude 
+                        jeevithathil prakasham kodukkuna allu anu ni.. abhirami
+                    </div>
+                    <div class="card-back-signature">Forever yours ✨</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-card card-3" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-front-icon">🎈</div>
+                    <div class="card-front-title">Dreams Come True</div>
+                    <div class="card-front-hint">Tap to open</div>
+                </div>
+                <div class="card-back">
+                    <div class="card-back-message">
+                        abhirami de eettavum aagraham america il pookana..!! Ath oru nall nadakkum abhirami..! Pinne ishtapetta 
+                        vandi aaya Thar vaggan sadhikkatte..! Athe pole abhirami kk aesthetic ayittulla creative veed vekkan sadhikkatte..!
+                        Veed okke vekkuna samayath enna paalu kachalinu vilikanne tto..!😂😂
+                    </div>
+                    <div class="card-back-signature">Dream big! 🌙</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-card card-4" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-front-icon">🎁</div>
+                    <div class="card-front-title">Gift of Joy</div>
+                    <div class="card-front-hint">Tap to open</div>
+                </div>
+                <div class="card-back">
+                    <div class="card-back-message">
+                        Njan vishwasikkunath eettavum greatest gift enn parayunath abhirami namade jeevithathil vannath ennath anu..!! 
+                        Ni oru special type of women anu abhirami..!! A special pure gem. Ninte koode samsarikkuna samayath oru special kind of 
+                        happiness Ellavarkkum kittum njan ullpade ninte ellam friends um happy anu athil njgal greatfull anu 
+                    </div>
+                    <div class="card-back-signature">You're a treasure 💎</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-card card-5" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-front-icon">🌈</div>
+                    <div class="card-front-title">Colorful Life</div>
+                    <div class="card-front-hint">Tap to open</div>
+                </div>
+                <div class="card-back">
+                    <div class="card-back-message">
+                        Oru mazha okke kazhinju nillkuna samayath namal akkashath nokkubo kure niragal ulla mazhavil kaanan pattum athe pole nalla 
+                        banggi ulla niragal anu.. ni. snehavum santhoshavum niranja oru colorful life undavatte
+                    </div>
+                    <div class="card-back-signature">Stay colorful! 🎨</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-card card-6" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-front-icon">🦋</div>
+                    <div class="card-front-title">Beautiful</div>
+                    <div class="card-front-hint">Tap to open</div>
+                </div>
+                <div class="card-back">
+                    <div class="card-back-message">
+                        Abhirami kk butterfly entha enn ariyam..! oru butterfly de first stage anu cocoon pinne ath caterpillar 
+                        ayi maarrum pinne anu butterfly ayi marunath orro year koodumbo aa butterfly na kaanan nalla banggi koodi varrum 
+                        athe pole anu abhirami. oro year koodubo abhirami de baanggi koodi koodi varum..!! butterfly na pole eniyum eerra 
+                        beautiful ayi varatte..!!
+                    </div>
+                    <div class="card-back-signature">Keep soaring! 🦋</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-card card-7" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-front-icon">⭐</div>
+                    <div class="card-front-title">Shining Star</div>
+                    <div class="card-front-hint">Tap to open</div>
+                </div>
+                <div class="card-back">
+                    <div class="card-back-message">
+                        Paandd cheruthayirikkubo akkashath nookki aa star ente enn parayarr und..!! akkashath nokkathe boomiyil prakashikkuna oru 
+                        star anu ni.. abhirami bakki ullavarilekk prakasham pakarannu kodukkuna oru star anu ni.. oru udaharanam njan parayam 
+                        ninte chila slang okke enik kittiyittund athe pole.. bakki ulla allkarkum ninte nalla savisheshathakal pakarnnu kittunund..!! 
+                        like a star
+                    </div>
+                    <div class="card-back-signature">Keep shining! ⭐</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-card card-8" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-front-icon">💝</div>
+                    <div class="card-front-title">Endless Love</div>
+                    <div class="card-front-hint">Tap to open</div>
+                </div>
+                <div class="card-back">
+                    <div class="card-back-message">
+                        Namak eethu vare kaananoo neril kandu samsarikkano sadhichittilla pakshe ennum ullil snehavum santhoshavum undavum abhirami..! 
+                        abhirami de achan um amma um , enikkum pinne Ellavarkkum oru santhosham niranja oru divasam ayirikm ee day..!! aarrkum oru 
+                        dhrogavum cheyathe bakki ullavare santhoshipichu munnott pookunna abhirami.. You are such a incredible person. njan ulpade 
+                        abhirami kk ariyunna allkarkum ennum epozhum sneham mathram undavumm..!! I'm so lucky to have u..!! abhirami
+                    </div>
+                    <div class="card-back-signature">With endless love 💕</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+            
+            // Create celebration effects when card is opened
+            if (card.classList.contains('flipped')) {
+                createConfetti();
+                createHearts();
+                
+                // Add a gentle shake to other cards
+                document.querySelectorAll('.message-card').forEach(otherCard => {
+                    if (otherCard !== card) {
+                        otherCard.style.animation = 'bounce 0.5s ease';
+                        setTimeout(() => {
+                            otherCard.style.animation = '';
+                        }, 500);
+                    }
+                });
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3', '#54a0ff', '#5f27cd'];
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.parentNode.removeChild(confetti);
+                    }
+                }, 4000);
+            }
+        }
+
+        function createHearts() {
+            const heartSymbols = ['💕', '💖', '💝', '💗', '💓', '💞'];
+            
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.parentNode.removeChild(heart);
+                    }
+                }, 7000);
+            }
+        }
+
+        // Initialize page effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Stagger card appearance
+            const cards = document.querySelectorAll('.message-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+
+            // Initial celebration
+            setTimeout(() => {
+                createHearts();
+            }, 2000);
+
+            // Periodic balloon releases
+            setInterval(() => {
+                const balloons = document.querySelectorAll('.balloon');
+                balloons.forEach(balloon => {
+                    balloon.style.animationDelay = Math.random() * 8 + 's';
+                });
+            }, 10000);
+        });
+
+        // Add touch feedback for mobile
+        document.querySelectorAll('.message-card').forEach(card => {
+            card.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            
+            card.addEventListener('touchend', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // Prevent context menu on long press
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
